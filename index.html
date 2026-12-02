@@ -11,6 +11,10 @@
     <meta name="author" content="Inspire Foundation">
     <link rel="canonical" href="https://inspiresportshd.in/">
 
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/png" href="./inspire.png">
+    <link rel="apple-touch-icon" href="./inspire.png">
+
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://inspiresportshd.in/">
@@ -26,8 +30,8 @@
       "name": "Inspire Basketball Academy & Club",
       "alternateName": "Inspire Sports Academy",
       "url": "https://inspiresportshd.in/",
-      "logo": "https://badoza.github.io/inspire.in/inspire.jpeg",
-      "image": "https://badoza.github.io/inspire.in/inspire.jpeg",
+      "logo": "https://badoza.github.io/inspire.in/inspire.png",
+      "image": "https://badoza.github.io/inspire.in/inspire.png",
       "description": "Inspire Sports Academy is a sports-development organisation committed to helping people become better through sport.",
       "telephone": "+91-9019073197",
       "email": "inspiresportsacademyhd@gmail.com",
@@ -101,6 +105,83 @@
             to { opacity: 1; transform: translateY(0); filter: blur(0); }
         }
 
+        /* ==================== ANIMATED CREST EMBLEM SYSTEM ==================== */
+        .crest-stage {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            isolation: isolate;
+        }
+        .crest-aura {
+            position: absolute;
+            inset: 8%;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255, 85, 0, 0.36) 0%, rgba(255, 199, 44, 0.14) 45%, rgba(3, 7, 18, 0) 72%);
+            filter: blur(14px);
+            animation: crestPulse 4.5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .crest-ring-outer {
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 1.5px dashed rgba(255, 85, 0, 0.45);
+            animation: crestSpin 26s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .crest-ring-inner {
+            position: absolute;
+            inset: 10px;
+            border-radius: 9999px;
+            border: 1.5px solid transparent;
+            border-top-color: rgba(255, 199, 44, 0.75);
+            border-bottom-color: rgba(255, 85, 0, 0.55);
+            animation: crestSpinReverse 16s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .crest-emblem {
+            position: relative;
+            z-index: 2;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 24px rgba(255, 85, 0, 0.32));
+            animation: crestFloat 5.5s ease-in-out infinite;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+        }
+        .crest-stage:hover .crest-emblem {
+            transform: scale(1.07);
+            filter: drop-shadow(0 14px 32px rgba(255, 85, 0, 0.55));
+        }
+        .crest-stage:hover .crest-ring-outer {
+            border-color: rgba(255, 199, 44, 0.75);
+        }
+
+        @keyframes crestFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes crestSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes crestSpinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes crestPulse {
+            0%, 100% { opacity: 0.65; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .crest-aura, .crest-ring-outer, .crest-ring-inner, .crest-emblem {
+                animation: none !important;
+            }
+        }
+
         #three-canvas-container canvas { display: block; width: 100% !important; height: 100% !important; outline: none; }
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: #030712; }
@@ -142,7 +223,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between md:justify-start md:gap-8 lg:gap-14">
             
             <div class="flex items-center gap-3 cursor-pointer group shrink-0" onclick="switchTab('home')">
-                <img src="./inspire.jpeg" alt="Inspire Sports Academy Logo" class="w-10 h-10 object-contain drop-shadow-[0_0_15px_rgba(255,85,0,0.4)] transition-transform group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <img src="./inspire.png" alt="Inspire Sports Academy Logo" class="w-11 h-11 sm:w-12 sm:h-12 object-contain drop-shadow-[0_0_14px_rgba(255,85,0,0.45)] transition-transform duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_20px_rgba(255,85,0,0.75)]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
                 <div class="hidden w-10 h-10 bg-blazeOrange items-center justify-center text-white font-black text-xl shadow-[0_0_15px_rgba(255,85,0,0.4)]">I</div>
                 <div class="flex flex-col">
                     <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-white leading-none uppercase huge-text">INSPIRE</span>
@@ -174,7 +255,13 @@
         <button onclick="closeMobileMenu()" class="absolute top-6 right-6 text-white text-3xl p-2 hover:text-blazeOrange transition-colors" aria-label="Close Navigation Menu">
             <i class="fas fa-times"></i>
         </button>
-        <div class="flex flex-col gap-6 text-center w-full px-4 my-auto">
+        <div class="flex flex-col gap-5 text-center w-full px-4 my-auto items-center">
+            <!-- Animated Crest inside Mobile Menu -->
+            <div class="crest-stage w-20 h-20 mb-2">
+                <div class="crest-aura"></div>
+                <div class="crest-ring-outer"></div>
+                <img src="./inspire.png" alt="Inspire Sports Academy Crest" class="crest-emblem w-14 h-14" onerror="this.parentElement.style.display='none'">
+            </div>
             <button onclick="switchTab('home'); closeMobileMenu()" class="text-3xl sm:text-4xl font-black text-white uppercase huge-text hover-text-outline w-full text-center">Home</button>
             <button onclick="switchTab('about'); closeMobileMenu()" class="text-3xl sm:text-4xl font-black text-white uppercase huge-text hover-text-outline w-full text-center">About Us</button>
             <button onclick="switchTab('story'); closeMobileMenu()" class="text-3xl sm:text-4xl font-black text-white uppercase huge-text hover-text-outline w-full text-center">Our Story</button>
@@ -251,20 +338,33 @@
                 <!-- Content Layer z-20 -->
                 <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-start justify-start text-left">
                     
-                    <h1 class="flex flex-col items-start uppercase drop-shadow-2xl mb-5">
-                        <span class="text-[12.5vw] sm:text-7xl lg:text-[7.5rem] font-black tracking-tighter text-white huge-text leading-[0.85]">
-                            INSPIRE
-                        </span>
-                        <span class="text-[6.2vw] sm:text-3xl lg:text-5xl font-black tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-r from-blazeOrange to-champGold whitespace-nowrap mt-2 sm:mt-3 font-mono leading-none">
-                            SPORTS ACADEMY
-                        </span>
-                    </h1>
+                    <!-- Hero Title Row: Title Left + Large Animated Crest Right (Desktop/Tablet) -->
+                    <div class="w-full flex items-center justify-between gap-6 mb-5">
+                        <h1 class="flex flex-col items-start uppercase drop-shadow-2xl">
+                            <span class="text-[12.5vw] sm:text-7xl lg:text-[7.5rem] font-black tracking-tighter text-white huge-text leading-[0.85]">
+                                INSPIRE
+                            </span>
+                            <span class="text-[6.2vw] sm:text-3xl lg:text-5xl font-black tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-r from-blazeOrange to-champGold whitespace-nowrap mt-2 sm:mt-3 font-mono leading-none">
+                                SPORTS ACADEMY
+                            </span>
+                        </h1>
+
+                        <!-- Large Animated Hero Crest (Desktop / Tablet) -->
+                        <div class="hidden md:flex shrink-0 pr-2 lg:pr-4 cursor-pointer" onclick="switchTab('about')" title="Inspire Sports Academy">
+                            <div class="crest-stage w-36 h-36 lg:w-44 lg:h-44">
+                                <div class="crest-aura"></div>
+                                <div class="crest-ring-outer"></div>
+                                <div class="crest-ring-inner"></div>
+                                <img src="./inspire.png" alt="Inspire Sports Academy Official Crest" class="crest-emblem w-28 h-28 lg:w-36 lg:h-36" onerror="this.closest('.crest-stage').style.display='none'">
+                            </div>
+                        </div>
+                    </div>
 
                     <p class="text-lg sm:text-2xl lg:text-3xl font-bold text-white border-l-4 border-blazeOrange pl-4 uppercase tracking-wide">
                         MORE THAN A GAME. A PLACE TO GROW.
                     </p>
 
-                    <!-- Uniform Body Copy -->
+                    <!-- Uniform Body Copy (Full-Width Left-to-Right) -->
                     <div class="w-full font-sans text-slate-200 text-sm sm:text-base lg:text-lg mt-5 leading-relaxed font-medium space-y-2">
                         <p>Helping children discover their potential through basketball.</p>
                         <p>Sport shapes more than athletes: it builds healthier bodies, stronger minds, stronger character and stronger communities.</p>
@@ -498,7 +598,7 @@
                     </div>
                 </section>
 
-                <!-- INSPIRE FOUNDATION TRUST (Added verbatim in matching uniform typography) -->
+                <!-- INSPIRE FOUNDATION TRUST -->
                 <section class="w-full pt-10 sm:pt-12 border-t border-white/10 space-y-5">
                     <p class="w-full font-sans text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed font-medium">
                         To create impact beyond Sports, we founded
@@ -704,7 +804,7 @@
                                 </div>
                                 <h4 class="text-base sm:text-lg font-black text-white uppercase tracking-tight leading-tight">Manjunath S Hullur</h4>
                                 <p class="font-sans text-blazeOrange text-xs font-bold mt-2 leading-snug">MBA · Over Two Decades of Corporate Experience</p>
-                                <p class="font-sans text-slate-300 text-xs sm:text-sm font-medium mt-2 leading-relaxed">Founder, Inspire Sports Academy &amp; Inspire Foundation · 5x Karnataka University Player.</p>
+                                <p class="font-sans text-slate-300 text-xs sm:text-sm font-medium mt-2 leading-relaxed">Inspire Sports Academy &amp; Inspire Foundation · 5x Karnataka University Player.</p>
                             </div>
                             <span class="inline-flex items-center justify-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest text-white group-hover:text-blazeOrange mt-5 pt-3 border-t border-white/10 transition-colors">
                                 View Full Profile <i class="fas fa-arrow-right text-[10px]"></i>
@@ -968,8 +1068,22 @@
                         <p>Whether your child is a beginner or an experienced player, Inspire is a place to learn, improve and grow. <strong class="text-white font-bold">JOIN THE INSPIRE FAMILY.</strong></p>
                     </div>
 
-                    <div class="glass-card p-8 border-l-4 border-l-blazeOrange">
-                        <h3 class="text-lg sm:text-2xl font-bold text-white uppercase tracking-wide mb-4">INSPIRE BASKETBALL ACADEMY</h3>
+                    <div class="glass-card p-6 sm:p-8 border-l-4 border-l-blazeOrange">
+                        <!-- Prominent Animated Official Academy Crest Showcase (Visible on Mobile & Desktop) -->
+                        <div class="flex flex-col sm:flex-row items-center sm:items-center gap-6 pb-6 mb-6 border-b border-white/10">
+                            <div class="crest-stage w-32 h-32 sm:w-36 sm:h-36 shrink-0">
+                                <div class="crest-aura"></div>
+                                <div class="crest-ring-outer"></div>
+                                <div class="crest-ring-inner"></div>
+                                <img src="./inspire.png" alt="Inspire Sports Academy Official Crest" class="crest-emblem w-24 h-24 sm:w-28 sm:h-28" onerror="this.closest('.crest-stage').style.display='none'">
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <span class="text-[10px] font-mono font-bold text-blazeOrange uppercase tracking-widest">Official Hubballi–Dharwad Base</span>
+                                <h3 class="text-lg sm:text-2xl font-bold text-white uppercase tracking-wide mt-1">INSPIRE BASKETBALL ACADEMY</h3>
+                                <p class="font-sans text-slate-400 text-xs sm:text-sm font-medium mt-1">FIBA-Standard Basketball Court &amp; Training Ground</p>
+                            </div>
+                        </div>
+
                         <p class="font-sans text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed font-medium mb-6">
                             Opp. Radha Krishna Lawns,<br>Shree Shakthpeet Nagar,<br>Unkal Lake South End,<br>Hubballi – 580031, Karnataka, India.
                         </p>
@@ -1099,7 +1213,10 @@
         <!-- Digital Signature Footer -->
         <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
             <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[9px] sm:text-[10px] font-mono text-slate-500 uppercase tracking-widest text-center md:text-left">
-                <p>&copy; 2026 Inspire Foundation. All rights reserved.</p>
+                <div class="flex items-center gap-3">
+                    <img src="./inspire.png" alt="Inspire Crest" class="w-7 h-7 object-contain opacity-90 drop-shadow-[0_0_8px_rgba(255,85,0,0.35)]" onerror="this.style.display='none'">
+                    <p>&copy; 2026 Inspire Foundation. All rights reserved.</p>
+                </div>
                 <p>
                     Digital Architecture by 
                     <a href="https://badoza.store" target="_blank" class="text-white hover:text-blazeOrange transition-colors font-bold inline-flex items-center gap-1">
@@ -1112,7 +1229,7 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        // --- LEADERSHIP PROFILES DATA (Verbatim from leadership profile.docx) ---
+        // --- LEADERSHIP PROFILES DATA ---
         const LEADERS_DATA = {
             nagesh: {
                 name: "Dr. Nagesh D. Jakaraddi",
